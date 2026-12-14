@@ -160,21 +160,21 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:500;paddi
       <div>
         <div class="eyebrow">INDUSTRY CLASSIFICATION</div>
         <h1>重點產業分類比對工具</h1>
-        <p class="subtitle">貼上商工登記所營事業資料，直觀查看對應的重點產業、標準分類與中類代碼</p>
+        <p class="subtitle">參考國發會人才供需調查推估報告行業標準分類，快速比對對應分類與中類代碼</p>
       </div>
     </div>
   </div>
 </header>
 
 <main class="container">
-  <div class="notice">本工具採<strong>本機文字與關鍵字比對</strong>運作，不連接外部網站、不傳送貼上內容。結果直接顯示對應的重點產業、標準分類名稱與<strong>中類代碼</strong>，僅供初步篩選參考。</div>
+  <div class="notice">本工具採<strong>本機文字與關鍵字比對</strong>運作，不連接外部網站、不傳送貼上內容。依據您提供的國發會參考定義整理，直接顯示對應的重點產業、標準分類與<strong>中類代碼</strong>，僅供初步篩選參考。</div>
 
   <div class="layout">
     <section class="panel">
       <div class="panel-head"><h2>輸入所營事業資料</h2><span class="step">STEP 01</span></div>
       <div class="panel-body">
         <p class="helper">請複製商工登記「所營事業資料」貼到下方，確認後點擊<strong>「開始比對」</strong>。</p>
-        <textarea id="sourceText" placeholder="例如：&#10;1. I301020 資料處理服務業&#10;2. CC01080 電子零組件製造業&#10;3. CC01060 有線通信機械器材製造業"></textarea>
+        <textarea id="sourceText" placeholder="例如：&#10;1. I301020 資料處理服務業&#10;2. F203010 食品什貨、飲料零售業&#10;3. CC01080 電子零組件製造業"></textarea>
         <div class="text-meta">
           <span id="lineCount">尚未輸入內容</span>
           <span id="charCount">0 字</span>
@@ -195,7 +195,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:500;paddi
       <div class="panel-body">
         <div class="side-list">
           <div class="side-item"><div class="side-num">1</div><div><strong>直觀顯示對應中類</strong><span>直接呈現「輸入項目 → 對應分類（中類 XX）」，減少多餘資訊干擾。</span></div></div>
-          <div class="side-item"><div class="side-num">2</div><div><strong>明確對應不硬湊</strong><span>例如「資料處理服務業」對應「資料處理、主機及網站代管服務業」（中類 63）。</span></div></div>
+          <div class="side-item"><div class="side-num">2</div><div><strong>依國發會參考定義整理</strong><span>涵蓋智慧機械、航空、IC設計、通訊(含5G)、太陽光電、紡織、數位醫療、精準健康、資安、人工智慧、循環農業及五大金融業。</span></div></div>
           <div class="side-item"><div class="side-num">3</div><div><strong>依符合程度排序</strong><span>「完全命中」在最上方，「部分對應」與「關鍵字待確認」在下方供人工判斷。</span></div></div>
           <div class="side-item"><div class="side-num">4</div><div><strong>複製或列印留存</strong><span>一鍵複製重點摘要或列印成 PDF 紀錄。</span></div></div>
         </div>
@@ -229,7 +229,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:500;paddi
     </div>
   </section>
 </main>
-<footer>重點產業分類比對工具｜本機文字比對・非官方認定系統</footer>
+<footer>重點產業分類比對工具｜參考國發會人才供需調查推估報告行業標準分類</footer>
 
 <script>
 const industries = [
@@ -237,18 +237,20 @@ const industries = [
     name: "智慧機械",
     exact: [],
     aliases: [
-      { input: "機械設備製造業", target: "產業機械／機械零組件製造", mid: "29" },
-      { input: "其他機械製造業", target: "產業機械／機械零組件製造", mid: "29" },
-      { input: "自動控制設備工程業", target: "工業自動化設備與工程", mid: "28" },
-      { input: "機器人製造業", target: "工業機器人製造", mid: "29" }
+      { input: "機械設備製造業", target: "機械產業（工具機／機械零組件／產業機械等）", mid: "29" },
+      { input: "其他機械製造業", target: "機械產業（工具機／機械零組件／產業機械等）", mid: "29" },
+      { input: "自動控制設備工程業", target: "工業自動化與系統整合", mid: "28、62" },
+      { input: "機器人製造業", target: "工業機器人", mid: "29、28" }
     ],
     keywords: [
-      { word: "工具機", target: "工具機相關", mid: "29" },
-      { word: "機械零組件", target: "機械零組件相關", mid: "29" },
-      { word: "產業機械", target: "產業機械相關", mid: "29" },
-      { word: "工業機器人", target: "工業機器人相關", mid: "29" },
-      { word: "半導體生產用機械", target: "半導體生產用機械", mid: "29" },
-      { word: "工業自動化", target: "工業自動化相關", mid: "28" }
+      { word: "工具機", target: "工具機次領域", mid: "29" },
+      { word: "機械零組件", target: "機械零組件次領域", mid: "29、25" },
+      { word: "產業機械", target: "產業機械次領域", mid: "29" },
+      { word: "工業機器人", target: "工業機器人次領域", mid: "29、28" },
+      { word: "電子及半導體生產用機械設備", target: "電子及半導體生產用機械設備", mid: "29、26、27" },
+      { word: "半導體生產用機械", target: "半導體生產用機械設備", mid: "29、26" },
+      { word: "工業自動化", target: "工業自動化次領域", mid: "28、62" },
+      { word: "系統整合", target: "系統整合次領域", mid: "62、63" }
     ]
   },
   {
@@ -257,13 +259,15 @@ const industries = [
       { name: "未分類其他運輸工具及其零件製造業", mid: "31" }
     ],
     aliases: [
-      { input: "航空器及其零件製造業", target: "未分類其他運輸工具及其零件製造業", mid: "31" },
-      { input: "航空器修護業", target: "航空器維修相關", mid: "31" }
+      { input: "航空器及其零件製造業", target: "未分類其他運輸工具及其零件製造業（3190）", mid: "31" },
+      { input: "航空器修護業", target: "未分類其他運輸工具及其零件製造業（3190）", mid: "31" }
     ],
     keywords: [
-      { word: "航空器", target: "航空器製造／維修", mid: "31" },
-      { word: "無人機", target: "無人飛行載具相關", mid: "31" },
-      { word: "無人飛行載具", target: "無人飛行載具相關", mid: "31" }
+      { word: "航空器", target: "未分類其他運輸工具及其零件製造業（3190）", mid: "31" },
+      { word: "飛機", target: "未分類其他運輸工具及其零件製造業（3190）", mid: "31" },
+      { word: "無人飛行載具", target: "未分類其他運輸工具及其零件製造業（3190）", mid: "31" },
+      { word: "無人機", target: "未分類其他運輸工具及其零件製造業（3190）", mid: "31" },
+      { word: "軌道車輛", target: "未分類其他運輸工具及其零件製造業（3190）", mid: "31" }
     ]
   },
   {
@@ -275,25 +279,26 @@ const industries = [
       { input: "半導體製造業", target: "積體電路製造業（2611）", mid: "26" }
     ],
     keywords: [
-      { word: "IC設計", target: "積體電路設計相關", mid: "26" },
-      { word: "積體電路設計", target: "積體電路設計相關", mid: "26" },
-      { word: "晶片設計", target: "晶片設計相關", mid: "26" }
+      { word: "IC設計", target: "積體電路製造業（2611）", mid: "26" },
+      { word: "積體電路設計", target: "積體電路製造業（2611）", mid: "26" },
+      { word: "晶片設計", target: "積體電路製造業（2611）", mid: "26" }
     ]
   },
   {
-    name: "通訊（含5G）",
+    name: "通訊(含5G)",
     exact: [
       { name: "電話及手機製造業", mid: "27" },
       { name: "其他通訊傳播設備製造業", mid: "27" }
     ],
     aliases: [
-      { input: "有線通信機械器材製造業", target: "其他通訊傳播設備製造業", mid: "27" },
-      { input: "無線通信機械器材製造業", target: "電話及手機／其他通訊傳播設備製造業", mid: "27" }
+      { input: "有線通信機械器材製造業", target: "其他通訊傳播設備製造業（2729）", mid: "27" },
+      { input: "無線通信機械器材製造業", target: "電話及手機製造業（2721）／其他通訊傳播設備製造業（2729）", mid: "27" },
+      { input: "電信管制射頻器材製造業", target: "其他通訊傳播設備製造業（2729）", mid: "27" }
     ],
     keywords: [
-      { word: "5G通訊", target: "5G通訊設備相關", mid: "27" },
-      { word: "第五代行動通訊", target: "5G通訊設備相關", mid: "27" },
-      { word: "通訊設備製造", target: "通訊傳播設備製造", mid: "27" }
+      { word: "5G通訊", target: "電話及手機製造業（2721）／其他通訊傳播設備製造業（2729）", mid: "27" },
+      { word: "第五代行動通訊", target: "電話及手機製造業（2721）／其他通訊傳播設備製造業（2729）", mid: "27" },
+      { word: "通訊傳播設備", target: "其他通訊傳播設備製造業（2729）", mid: "27" }
     ]
   },
   {
@@ -305,12 +310,12 @@ const industries = [
       { name: "電力供應業", mid: "35" }
     ],
     aliases: [
-      { input: "再生能源自用發電設備業", target: "電力供應業", mid: "35" }
+      { input: "再生能源自用發電設備業", target: "電力供應業（3510）", mid: "35" }
     ],
     keywords: [
-      { word: "太陽光電", target: "太陽光電相關", mid: "26、28、71、35" },
-      { word: "太陽能發電", target: "電力供應業", mid: "35" },
-      { word: "太陽能電池", target: "太陽能電池製造業", mid: "26" }
+      { word: "太陽光電", target: "太陽能電池（2643）／電力設備（2890）／工程顧問（7112）／電力供應（3510）", mid: "26、28、71、35" },
+      { word: "太陽能電池", target: "太陽能電池製造業（2643）", mid: "26" },
+      { word: "太陽能發電", target: "電力供應業（3510）", mid: "35" }
     ]
   },
   {
@@ -328,11 +333,14 @@ const industries = [
       { name: "染整業", mid: "11" }
     ],
     aliases: [
-      { input: "印染整理業", target: "染整業", mid: "11" }
+      { input: "印染整理業", target: "染整業（1140）", mid: "11" }
     ],
     keywords: [
-      { word: "紡織品製造", target: "紡織相關製造", mid: "11" },
-      { word: "紡織加工", target: "紡織加工相關", mid: "11" }
+      { word: "紡紗", target: "紡紗相關細類（1111～1119）", mid: "11" },
+      { word: "梭織布", target: "梭織布相關細類（1121～1122）", mid: "11" },
+      { word: "針織布", target: "針織布業（1124）", mid: "11" },
+      { word: "不織布", target: "不織布業（1130）", mid: "11" },
+      { word: "染整", target: "染整業（1140）", mid: "11" }
     ]
   },
   {
@@ -345,26 +353,44 @@ const industries = [
       { name: "醫用化學製品製造業", mid: "20" },
       { name: "輻射及電子醫學設備製造業", mid: "27" },
       { name: "其他醫療器材及用品製造業", mid: "33" },
-      { name: "藥品及醫療用品批發業", mid: "46" },
+      { name: "藥品及醫療用品批發業", mid: "45" },
       { name: "電腦及其週邊設備、軟體批發業", mid: "46" },
+      { name: "其他食品、飲料及菸草製品零售業", mid: "47" },
       { name: "藥品及醫療用品零售業", mid: "47" },
       { name: "軟體出版業", mid: "58" },
+      { name: "有線電視業", mid: "61" },
+      { name: "無線電視業", mid: "61" },
       { name: "電腦程式設計業", mid: "62" },
       { name: "電腦諮詢及設備管理業", mid: "62" },
       { name: "入口網站經營業", mid: "63" },
       { name: "資料處理、主機及網站代管服務業", mid: "63" },
+      { name: "運動及休閒教育業", mid: "85" },
       { name: "醫院", mid: "86" },
       { name: "診所", mid: "86" },
       { name: "醫學檢驗業", mid: "86" },
-      { name: "未分類其他醫療保健業", mid: "86" }
+      { name: "未分類其他醫療保健業", mid: "86" },
+      { name: "居住型長期照顧服務業", mid: "87" },
+      { name: "其他居住型護理照顧服務業", mid: "87" },
+      { name: "居住型身心障礙者照顧服務業", mid: "87" },
+      { name: "居住型老人照顧服務業", mid: "87" },
+      { name: "居家式長期照顧服務業", mid: "88" },
+      { name: "社區式長期照顧服務業", mid: "88" },
+      { name: "運動場館", mid: "93" },
+      { name: "其他運動服務業", mid: "93" }
     ],
     aliases: [
-      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業", mid: "63" }
+      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業（6312）", mid: "63" },
+      { input: "食品什貨、飲料零售業", target: "其他食品、飲料及菸草製品零售業（4729）", mid: "47" },
+      { input: "食品什貨飲料零售業", target: "其他食品、飲料及菸草製品零售業（4729）", mid: "47" },
+      { input: "西藥批發業", target: "藥品及醫療用品批發業（4571）", mid: "45" },
+      { input: "醫療器材批發業", target: "藥品及醫療用品批發業（4571）", mid: "45" },
+      { input: "西藥零售業", target: "藥品及醫療用品零售業（4751）", mid: "47" },
+      { input: "醫療器材零售業", target: "藥品及醫療用品零售業（4751）", mid: "47" }
     ],
     keywords: [
-      { word: "數位醫療", target: "數位醫療相關", mid: "62、63、86" },
-      { word: "遠距醫療", target: "遠距醫療相關", mid: "62、86" },
-      { word: "醫療資訊系統", target: "醫療資訊系統相關", mid: "62、63" }
+      { word: "數位醫療", target: "精準健康／數位醫療相關", mid: "62、63、86" },
+      { word: "遠距醫療", target: "醫療與資訊服務相關", mid: "62、63、86" },
+      { word: "醫療資訊系統", target: "電腦程式設計／資訊服務相關", mid: "62、63" }
     ]
   },
   {
@@ -377,21 +403,39 @@ const industries = [
       { name: "醫用化學製品製造業", mid: "20" },
       { name: "輻射及電子醫學設備製造業", mid: "27" },
       { name: "其他醫療器材及用品製造業", mid: "33" },
-      { name: "藥品及醫療用品批發業", mid: "46" },
+      { name: "藥品及醫療用品批發業", mid: "45" },
       { name: "電腦及其週邊設備、軟體批發業", mid: "46" },
+      { name: "其他食品、飲料及菸草製品零售業", mid: "47" },
       { name: "藥品及醫療用品零售業", mid: "47" },
       { name: "軟體出版業", mid: "58" },
+      { name: "有線電視業", mid: "61" },
+      { name: "無線電視業", mid: "61" },
       { name: "電腦程式設計業", mid: "62" },
       { name: "電腦諮詢及設備管理業", mid: "62" },
       { name: "入口網站經營業", mid: "63" },
       { name: "資料處理、主機及網站代管服務業", mid: "63" },
+      { name: "運動及休閒教育業", mid: "85" },
       { name: "醫院", mid: "86" },
       { name: "診所", mid: "86" },
       { name: "醫學檢驗業", mid: "86" },
-      { name: "未分類其他醫療保健業", mid: "86" }
+      { name: "未分類其他醫療保健業", mid: "86" },
+      { name: "居住型長期照顧服務業", mid: "87" },
+      { name: "其他居住型護理照顧服務業", mid: "87" },
+      { name: "居住型身心障礙者照顧服務業", mid: "87" },
+      { name: "居住型老人照顧服務業", mid: "87" },
+      { name: "居家式長期照顧服務業", mid: "88" },
+      { name: "社區式長期照顧服務業", mid: "88" },
+      { name: "運動場館", mid: "93" },
+      { name: "其他運動服務業", mid: "93" }
     ],
     aliases: [
-      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業", mid: "63" }
+      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業（6312）", mid: "63" },
+      { input: "食品什貨、飲料零售業", target: "其他食品、飲料及菸草製品零售業（4729）", mid: "47" },
+      { input: "食品什貨飲料零售業", target: "其他食品、飲料及菸草製品零售業（4729）", mid: "47" },
+      { input: "西藥批發業", target: "藥品及醫療用品批發業（4571）", mid: "45" },
+      { input: "醫療器材批發業", target: "藥品及醫療用品批發業（4571）", mid: "45" },
+      { input: "西藥零售業", target: "藥品及醫療用品零售業（4751）", mid: "47" },
+      { input: "醫療器材零售業", target: "藥品及醫療用品零售業（4751）", mid: "47" }
     ],
     keywords: [
       { word: "精準健康", target: "精準健康相關", mid: "20、86" },
@@ -410,12 +454,12 @@ const industries = [
       { name: "其他資訊服務業", mid: "63" }
     ],
     aliases: [
-      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業", mid: "63" }
+      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業（6312）", mid: "63" }
     ],
     keywords: [
-      { word: "資訊安全", target: "資訊安全相關", mid: "62" },
-      { word: "資安服務", target: "資安服務相關", mid: "62" },
-      { word: "網路安全", target: "網路安全相關", mid: "62" }
+      { word: "資訊安全", target: "資訊服務產業範圍", mid: "62、63" },
+      { word: "資安服務", target: "資訊服務產業範圍", mid: "62、63" },
+      { word: "網路安全", target: "資訊服務產業範圍", mid: "62、63" }
     ]
   },
   {
@@ -429,13 +473,13 @@ const industries = [
       { name: "其他資訊服務業", mid: "63" }
     ],
     aliases: [
-      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業", mid: "63" }
+      { input: "資料處理服務業", target: "資料處理、主機及網站代管服務業（6312）", mid: "63" }
     ],
     keywords: [
-      { word: "人工智慧", target: "人工智慧相關", mid: "62、63" },
-      { word: "AI技術", target: "AI技術相關", mid: "62、63" },
-      { word: "機器學習", target: "機器學習相關", mid: "62、63" },
-      { word: "深度學習", target: "深度學習相關", mid: "62、63" }
+      { word: "人工智慧", target: "電腦程式設計、諮詢及資訊服務業", mid: "62、63" },
+      { word: "AI技術", target: "電腦程式設計、諮詢及資訊服務業", mid: "62、63" },
+      { word: "機器學習", target: "電腦程式設計、諮詢及資訊服務業", mid: "62、63" },
+      { word: "深度學習", target: "電腦程式設計、諮詢及資訊服務業", mid: "62、63" }
     ]
   },
   {
@@ -455,13 +499,13 @@ const industries = [
       { name: "其他通訊傳播設備製造業", mid: "27" }
     ],
     aliases: [
-      { input: "水產養殖業", target: "內陸養殖業", mid: "03" }
+      { input: "水產養殖業", target: "內陸養殖業（0322）", mid: "03" }
     ],
     keywords: [
-      { word: "有機農業", target: "有機農業相關", mid: "01" },
-      { word: "友善環境耕作", target: "友善環境耕作相關", mid: "01" },
-      { word: "智慧農業", target: "智慧農業相關", mid: "01、62" },
-      { word: "循環農業", target: "循環農業相關", mid: "01、03" }
+      { word: "有機農業", target: "有機農業與友善環境耕作", mid: "01、03" },
+      { word: "友善環境耕作", target: "有機農業與友善環境耕作", mid: "01、03" },
+      { word: "智慧農業", target: "智慧農業（栽培／農機／資通訊）", mid: "01、29、62、27" },
+      { word: "循環農業", target: "有機農業／智慧農業相關", mid: "01、03、29、62、27" }
     ]
   },
   {
@@ -489,8 +533,8 @@ const industries = [
       { name: "期貨輔助業", mid: "66" },
       { name: "基金管理業", mid: "66" }
     ],
-    aliases: [{ input: "期貨業", target: "期貨商／期貨輔助業", mid: "66" }],
-    keywords: [{ word: "期貨交易", target: "期貨相關", mid: "66" }]
+    aliases: [{ input: "期貨業", target: "期貨商（6621）／期貨輔助業（6622）", mid: "66" }],
+    keywords: [{ word: "期貨交易", target: "期貨商／期貨輔助業", mid: "66" }]
   },
   {
     name: "投信投顧業",
@@ -518,13 +562,13 @@ const industries = [
       { input: "產物保險業", target: "財產保險業（6520）", mid: "65" }
     ],
     keywords: [
-      { word: "保險業務", target: "保險相關", mid: "65" },
-      { word: "保險經紀", target: "保險相關", mid: "65" }
+      { word: "保險業務", target: "人身保險業（6510）／財產保險業（6520）", mid: "65" },
+      { word: "保險經紀", target: "人身保險業（6510）／財產保險業（6520）", mid: "65" }
     ]
   }
 ];
 
-const SAMPLE_TEXT = "1. I301020 資料處理服務業\n2. CC01080 電子零組件製造業\n3. CC01060 有線通信機械器材製造業";
+const SAMPLE_TEXT = "1. I301020 資料處理服務業\n2. F203010 食品什貨、飲料零售業\n3. CC01080 電子零組件製造業";
 
 let currentResults = [];
 let currentFilter = "all";
