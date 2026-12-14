@@ -1,0 +1,634 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b45">
+<title>重點產業分類比對工具</title>
+<style>
+:root{
+  --navy:#142b45; --navy2:#1d3c5b; --blue:#255b80; --teal:#237a72;
+  --bg:#f2f5f9; --surface:#ffffff; --line:#dce4ed; --text:#1e2d3d;
+  --muted:#5a6b7c; --soft:#ebf2f8;
+  --green:#136652; --green-bg:#e5f5f0; --green-bd:#bce3d7;
+  --blue-tag:#1e5682; --blue-bg:#e8f2fa; --blue-bd:#c2dcf0;
+  --amber:#8a580c; --amber-bg:#fff4db; --amber-bd:#f2d89b;
+  --shadow:0 12px 34px rgba(20,43,69,.07);
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  line-height:1.75;
+}
+
+.topbar{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:30px 22px 34px}
+.top-inner{max-width:1160px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:48px;height:48px;border:1px solid rgba(255,255,255,.25);border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:24px;flex:none}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#b8cddd;font-weight:700}
+h1{font-size:clamp(25px,4vw,34px);margin:3px 0 6px;letter-spacing:.4px;line-height:1.3}
+.subtitle{color:#d8e4ef;font-size:16px;margin:0}
+
+.container{max-width:1160px;margin:28px auto 64px;padding:0 20px}
+.notice{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:15px 18px;color:#3d4f61;font-size:15px;margin-bottom:20px}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:20px;align-items:start}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:20px 24px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h2{font-size:19px;margin:0;color:var(--navy)}
+.step{font-size:12px;color:var(--blue);background:var(--soft);border-radius:20px;padding:5px 12px;font-weight:700;white-space:nowrap}
+.panel-body{padding:22px 24px}
+.helper{font-size:15px;color:var(--muted);margin:0 0 14px}
+
+textarea{
+  width:100%;min-height:270px;resize:vertical;
+  border:1.5px solid #c4d1de;border-radius:11px;padding:16px 18px;
+  font-family:inherit;font-size:16px;line-height:1.85;color:var(--text);
+  outline:none;background:#fcfdff;transition:.15s;
+}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,91,128,.14);background:#fff}
+.text-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:9px}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:10px;padding:12px 20px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--navy);color:white;box-shadow:0 4px 12px rgba(20,43,69,.18)}
+.primary:hover:not(:disabled){background:#214666;transform:translateY(-1px)}
+.secondary{background:#eef2f6;color:#364b60}
+.secondary:hover{background:#e1e8f0}
+.outline{background:white;color:var(--blue);border:1.5px solid #c3d3e2}
+.outline:hover{background:#f5f9fc}
+
+.privacy{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+
+.side-list{display:grid;gap:12px}
+.side-item{display:flex;gap:13px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fcfdff}
+.side-num{width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:14px;font-weight:700;flex:none;margin-top:2px}
+.side-item strong{display:block;font-size:15px;color:var(--navy);margin-bottom:2px}
+.side-item span{font-size:14px;color:var(--muted);line-height:1.6}
+
+.results{margin-top:24px;display:none}
+.results.show{display:block}
+.result-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.summary-count{display:flex;gap:10px;align-items:baseline}
+.summary-count b{font-size:32px;color:var(--navy)}
+.summary-count span{font-size:16px;color:var(--muted)}
+.result-tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{padding:7px 14px;border-radius:20px;font-size:14px;background:#f0f4f8;color:#465a6e;border:1px solid transparent}
+.pill.active{background:var(--navy);color:#fff}
+
+.result-list{display:grid;gap:15px;margin-top:18px}
+.result-card{border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff;transition:.15s}
+.result-card.tier-confirmed{border-left:5px solid var(--green)}
+.result-card.tier-related{border-left:5px solid var(--blue-tag)}
+.result-card.tier-review{border-left:5px solid var(--amber);background:#fffdf9}
+
+.result-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.result-top h3{margin:0;font-size:20px;color:var(--navy)}
+
+.tag{font-size:13px;padding:5px 12px;border-radius:20px;font-weight:700;white-space:nowrap}
+.tag.confirmed{color:var(--green);background:var(--green-bg);border:1px solid var(--green-bd)}
+.tag.related{color:var(--blue-tag);background:var(--blue-bg);border:1px solid var(--blue-bd)}
+.tag.review{color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-bd)}
+
+.middle{font-size:15px;color:#42576b;margin:10px 0}
+.middle b{color:var(--navy);font-size:16px}
+.evidence-title{font-size:13px;color:var(--muted);font-weight:700;margin:14px 0 7px;letter-spacing:.4px}
+.evidence{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:6px 11px;border-radius:7px;background:#f0f4f8;color:#2c4054;border:1px solid #dde6ef}
+.chip.chip-related{background:#eef6fc;color:#1b4d75;border-color:#c8e0f4}
+.chip.chip-kw{background:#fff8eb;color:#7a4d08;border-color:#f0dca8}
+
+.explain{font-size:14.5px;color:#4f6072;margin:12px 0 0;background:#f8fafc;padding:10px 14px;border-radius:8px;line-height:1.7}
+
+.empty{padding:36px 24px;text-align:center;color:var(--muted);border:1.5px dashed #cbd6e0;border-radius:14px;background:#fbfcfd;font-size:15px}
+.empty strong{display:block;color:var(--navy);font-size:18px;margin-bottom:6px}
+
+.method{margin-top:20px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px;color:#4c5d70;line-height:1.75}
+.method strong{color:var(--navy)}
+footer{text-align:center;color:#7c8c9e;font-size:13px;padding:24px 12px 36px}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side-list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .side-list{grid-template-columns:1fr}
+  .topbar{padding:24px 16px 28px}
+  .container{padding:0 14px}
+  .panel-body,.panel-head{padding:18px}
+  .result-card{padding:16px}
+}
+
+@media print{
+  body{background:#fff}
+  .topbar{background:#142b45 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:18px}
+  .layout,.result-tools,.filter-bar,footer{display:none !important}
+  .results{display:block !important;margin-top:0;border:0;box-shadow:none}
+  .panel-head{padding-left:0;padding-right:0}
+  .panel-body{padding:12px 0}
+  .result-card{break-inside:avoid;page-break-inside:avoid;margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark">⌕</div>
+      <div>
+        <div class="eyebrow">INDUSTRY CLASSIFICATION</div>
+        <h1>重點產業分類比對工具</h1>
+        <p class="subtitle">貼上商工登記所營事業資料，快速整理可能對應的重點產業與參考中類</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="notice">本工具採<strong>本機文字與同義概念比對</strong>運作，不連接外部網站、不傳送貼上內容。因商工登記營業項目與主計總處行業標準分類用詞略有差異，系統會將<strong>部分對應或關鍵詞線索一併列出供您判斷</strong>，結果僅供初步篩選參考。</div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><h2>輸入所營事業資料</h2><span class="step">STEP 01</span></div>
+      <div class="panel-body">
+        <p class="helper">請從商工登記查詢頁面複製「所營事業資料」，<strong>貼上後系統將自動執行比對</strong>（也可點擊下方「開始比對」按鈕）。</p>
+        <textarea id="sourceText" placeholder="例如：
+1. I301010 資訊軟體服務業
+2. I301020 資料處理服務業
+3. CC01080 電子零組件製造業"></textarea>
+        <div class="text-meta">
+          <span id="lineCount">尚未輸入內容</span>
+          <span id="charCount">0 字</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="compareBtn">開始比對 →</button>
+          <button type="button" class="outline" id="exampleBtn">載入測試範例</button>
+          <button type="button" class="secondary" id="clearBtn">清空內容</button>
+        </div>
+        <div class="privacy">
+          <span>🔒</span><span><strong>隱私保護：</strong>所有文字比對均在您的瀏覽器本機執行，不會上傳至任何伺服器或第三方網站。</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head"><h2>使用與判讀說明</h2><span class="step">GUIDE</span></div>
+      <div class="panel-body">
+        <div class="side-list">
+          <div class="side-item"><div class="side-num">1</div><div><strong>貼上即自動比對</strong><span>在商工登記頁面選取完整所營事業內容貼上，系統會自動列出結果。</span></div></div>
+          <div class="side-item"><div class="side-num">2</div><div><strong>支援近似名稱對應</strong><span>例如「資料處理服務業」會自動提示可能對應「資料處理、主機及網站代管服務業」。</span></div></div>
+          <div class="side-item"><div class="side-num">3</div><div><strong>依符合程度排序</strong><span>「文字完全命中」排最前，「相關／部分對應」與「待確認」排後方供人工複核。</span></div></div>
+          <div class="side-item"><div class="side-num">4</div><div><strong>一鍵複製或列印</strong><span>可直接複製純文字報告或列印成紙本／PDF留存。</span></div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel results" id="resultsPanel">
+    <div class="panel-head"><h2>比對結果</h2><span class="step">STEP 02</span></div>
+    <div class="panel-body">
+      <div class="result-summary">
+        <div class="summary-count"><b id="resultCount">0</b><span>項可能對應的重點產業</span></div>
+        <div class="result-tools">
+          <button type="button" class="outline" id="copyBtn">複製比對結果</button>
+          <button type="button" class="secondary" id="printBtn">列印 / 存成 PDF</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="pill active" data-filter="all">全部顯示 (<span id="cntAll">0</span>)</button>
+        <button type="button" class="pill" data-filter="confirmed">文字完全命中 (<span id="cntConfirmed">0</span>)</button>
+        <button type="button" class="pill" data-filter="related">相關／部分對應 (<span id="cntRelated">0</span>)</button>
+        <button type="button" class="pill" data-filter="review">關鍵詞待確認 (<span id="cntReview">0</span>)</button>
+      </div>
+
+      <div class="result-list" id="resultList"></div>
+
+      <div class="method">
+        <strong>層級判讀說明：</strong><br>
+        • <b>文字完全命中</b>：貼上內容與國發會參考之標準行業分類名稱完全一致。<br>
+        • <b>相關／部分對應</b>：貼上內容包含經濟部商工登記常見對應營業項目（例如「資料處理服務業」對應「資料處理、主機及網站代管服務業」），請依公司實際業務判斷是否符合。<br>
+        • <b>關鍵詞待確認</b>：僅出現概括性產業詞彙，建議進一步查核公司官網或主要產品。
+      </div>
+    </div>
+  </section>
+</main>
+<footer>重點產業分類比對工具｜本機文字比對・非官方認定系統</footer>
+
+<script>
+const industries = [
+  {
+    name: "智慧機械",
+    middle: "25、26、27、28、29、31、34、62、63",
+    exact: [],
+    aliases: [
+      { term: "機械設備製造業", mapTo: "產業機械／機械零組件相關製造" },
+      { term: "其他機械製造業", mapTo: "產業機械／機械零組件相關製造" },
+      { term: "機械安裝業", mapTo: "機械設備安裝與系統整合" },
+      { term: "自動控制設備工程業", mapTo: "工業自動化與系統整合" },
+      { term: "機器人製造業", mapTo: "工業機器人製造" }
+    ],
+    keywords: ["工具機", "機械零組件", "產業機械", "工業機器人", "電子及半導體生產用機械設備", "半導體生產用機械", "工業自動化", "系統整合"],
+    note: "智慧機械屬跨領域產業，須確認公司實際產品或服務是否屬工具機、機械零組件、產業機械、工業機器人、半導體設備或工業自動化等次領域。"
+  },
+  {
+    name: "航空",
+    middle: "31",
+    exact: ["未分類其他運輸工具及其零件製造業"],
+    aliases: [
+      { term: "航空器及其零件製造業", mapTo: "未分類其他運輸工具及其零件製造業（航空領域）" },
+      { term: "航空器修護業", mapTo: "航空器維修範圍" }
+    ],
+    keywords: ["航空器", "飛機零組件", "航空器零組件", "無人飛行載具", "無人機", "航空器維修", "飛機維修", "軌道車輛"],
+    note: "依參考定義，航空產業以航空器系統／零組件製造及維修為範圍；其他運輸工具相關文字仍須確認是否屬航空領域。"
+  },
+  {
+    name: "IC設計",
+    middle: "26",
+    exact: ["積體電路製造業"],
+    aliases: [
+      { term: "電子零組件製造業", mapTo: "積體電路製造業（範圍較廣，需確認是否含IC設計）" },
+      { term: "半導體製造業", mapTo: "積體電路製造業（2611）" }
+    ],
+    keywords: ["IC設計", "積體電路設計", "晶圓設計", "晶片設計"],
+    note: "參考資料列示行業分類為積體電路製造業（2611）；若僅出現「電子零組件製造業」等廣泛文字，仍須確認公司是否實際從事IC設計。"
+  },
+  {
+    name: "通訊（含5G）",
+    middle: "27",
+    exact: ["電話及手機製造業", "其他通訊傳播設備製造業"],
+    aliases: [
+      { term: "有線通信機械器材製造業", mapTo: "其他通訊傳播設備製造業" },
+      { term: "無線通信機械器材製造業", mapTo: "電話及手機／其他通訊傳播設備製造業" },
+      { term: "電信管制射頻器材製造業", mapTo: "其他通訊傳播設備製造業" }
+    ],
+    keywords: ["5G通訊", "第五代行動通訊", "通訊設備製造", "網通設備"],
+    note: "依電話、手機及其他通訊傳播設備製造相關文字比對；商工登記之有線／無線通信器材製造業已納入相關對應。"
+  },
+  {
+    name: "太陽光電",
+    middle: "26、28、71、35",
+    exact: ["太陽能電池製造業", "其他電力設備及配備製造業", "工程服務及相關技術顧問業", "電力供應業"],
+    aliases: [
+      { term: "發電、輸電、配電機械製造業", mapTo: "其他電力設備及配備製造業" },
+      { term: "能源技術服務業", mapTo: "工程服務及相關技術顧問業／電力供應業" },
+      { term: "再生能源自用發電設備業", mapTo: "電力供應業" }
+    ],
+    keywords: ["太陽光電", "太陽能發電", "太陽能模組", "太陽能電池"],
+    note: "其中其他電力設備、工程服務及電力供應範圍較廣；若只命中概括名稱，仍須確認實際業務是否與太陽光電相關。"
+  },
+  {
+    name: "紡織",
+    middle: "11",
+    exact: ["棉毛紡紗業", "人造纖維紡紗業", "人造纖維加工絲業", "其他紡紗業", "棉毛梭織布業", "人造纖維梭織布業", "針織布業", "其他織布業", "不織布業", "染整業"],
+    aliases: [
+      { term: "紡紗業", mapTo: "棉毛／人造纖維／其他紡紗業" },
+      { term: "織布業", mapTo: "棉毛／人造纖維／針織／其他織布業" },
+      { term: "印染整理業", mapTo: "染整業" },
+      { term: "紡織業", mapTo: "紡織相關製造細類" }
+    ],
+    keywords: ["紡織品製造", "紡織加工", "機能性布料"],
+    note: "依參考資料列示之紡紗、織布、不織布及染整等細類比對。"
+  },
+  {
+    name: "數位醫療",
+    middle: "08、20、27、33、45、46、47、58、61、62、63、85、86、87、88、93",
+    exact: ["保健營養食品製造業", "西藥製造業", "醫用生物製品製造業", "中藥製造業", "醫用化學製品製造業", "輻射及電子醫學設備製造業", "其他醫療器材及用品製造業", "藥品及醫療用品批發業", "電腦及其週邊設備、軟體批發業", "其他食品、飲料及菸草製品零售業", "藥品及醫療用品零售業", "軟體出版業", "有線電視業", "無線電視業", "電腦程式設計業", "電腦諮詢及設備管理業", "入口網站經營業", "資料處理、主機及網站代管服務業", "運動及休閒教育業", "醫院", "診所", "醫學檢驗業", "未分類其他醫療保健業", "居住型長期照顧服務業", "其他居住型護理照顧服務業", "居住型身心障礙者照顧服務業", "居住型老人照顧服務業", "居家式長期照顧服務業", "社區式長期照顧服務業", "運動場館", "其他運動服務業"],
+    aliases: [
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
+      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／資料處理、主機及網站代管服務業" },
+      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／軟體出版業" },
+      { term: "醫療器材製造業", mapTo: "輻射及電子醫學設備／其他醫療器材及用品製造業" },
+      { term: "醫療器材批發業", mapTo: "藥品及醫療用品批發業" },
+      { term: "醫療器材零售業", mapTo: "藥品及醫療用品零售業" },
+      { term: "西藥批發業", mapTo: "藥品及醫療用品批發業" },
+      { term: "西藥零售業", mapTo: "藥品及醫療用品零售業" },
+      { term: "電腦及事務性機器設備批發業", mapTo: "電腦及其週邊設備、軟體批發業" },
+      { term: "資訊軟體批發業", mapTo: "電腦及其週邊設備、軟體批發業" }
+    ],
+    keywords: ["數位醫療", "遠距醫療", "醫療資訊系統", "智慧醫療"],
+    note: "數位醫療參考精準健康所列31類，分類範圍廣；命中其中一項行業名稱僅代表符合參考清單文字，仍須確認該公司實際業務是否與醫療健康相關。"
+  },
+  {
+    name: "精準健康",
+    middle: "08、20、27、33、45、46、47、58、61、62、63、85、86、87、88、93",
+    exact: ["保健營養食品製造業", "西藥製造業", "醫用生物製品製造業", "中藥製造業", "醫用化學製品製造業", "輻射及電子醫學設備製造業", "其他醫療器材及用品製造業", "藥品及醫療用品批發業", "電腦及其週邊設備、軟體批發業", "其他食品、飲料及菸草製品零售業", "藥品及醫療用品零售業", "軟體出版業", "有線電視業", "無線電視業", "電腦程式設計業", "電腦諮詢及設備管理業", "入口網站經營業", "資料處理、主機及網站代管服務業", "運動及休閒教育業", "醫院", "診所", "醫學檢驗業", "未分類其他醫療保健業", "居住型長期照顧服務業", "其他居住型護理照顧服務業", "居住型身心障礙者照顧服務業", "居住型老人照顧服務業", "居家式長期照顧服務業", "社區式長期照顧服務業", "運動場館", "其他運動服務業"],
+    aliases: [
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
+      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／資料處理、主機及網站代管服務業" },
+      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／軟體出版業" },
+      { term: "醫療器材製造業", mapTo: "輻射及電子醫學設備／其他醫療器材及用品製造業" },
+      { term: "醫療器材批發業", mapTo: "藥品及醫療用品批發業" },
+      { term: "醫療器材零售業", mapTo: "藥品及醫療用品零售業" },
+      { term: "西藥批發業", mapTo: "藥品及醫療用品批發業" },
+      { term: "西藥零售業", mapTo: "藥品及醫療用品零售業" }
+    ],
+    keywords: ["精準健康", "精準醫療", "健康數據", "生技醫療"],
+    note: "精準健康依提供的參考資料列示31類；數位醫療與精準健康在本次提供的分類清單相同，因此可能同時命中。"
+  },
+  {
+    name: "資安",
+    middle: "62",
+    exact: ["電腦程式設計業", "電腦諮詢及設備管理業", "其他電腦相關服務業", "入口網站經營業", "資料處理、主機及網站代管服務業", "其他資訊服務業"],
+    aliases: [
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
+      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／電腦諮詢及設備管理業" },
+      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／其他資訊服務業" },
+      { term: "第三方支付服務業", mapTo: "其他資訊服務業" }
+    ],
+    keywords: ["資訊安全", "資安服務", "網路安全", "資安管理"],
+    note: "參考資料以資訊服務產業範圍作為依據。若只命中一般資訊服務業名稱，尚不能證明公司實際提供資安服務。"
+  },
+  {
+    name: "人工智慧",
+    middle: "62、63",
+    exact: ["電腦程式設計業", "電腦諮詢及設備管理業", "其他電腦相關服務業", "入口網站經營業", "資料處理、主機及網站代管服務業", "其他資訊服務業"],
+    aliases: [
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
+      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／電腦諮詢及設備管理業" },
+      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／其他資訊服務業" }
+    ],
+    keywords: ["人工智慧", "AI技術", "機器學習", "深度學習", "大數據分析"],
+    note: "參考資料列示電腦程式設計、諮詢及資訊服務相關行業；若只命中一般資訊服務名稱，仍須確認是否涉及人工智慧業務。"
+  },
+  {
+    name: "循環農業",
+    middle: "01、03、29、62、27",
+    exact: ["稻作栽培業", "雜糧栽培業", "特用作物栽培業", "蔬菜栽培業", "果樹栽培業", "食用菇蕈栽培業", "花卉栽培業", "其他農作物栽培業", "內陸養殖業", "農用及林用機械設備製造業", "電腦程式設計業", "其他通訊傳播設備製造業"],
+    aliases: [
+      { term: "農作物栽培業", mapTo: "稻作／雜糧／蔬菜／果樹等農作物栽培業" },
+      { term: "水產養殖業", mapTo: "內陸養殖業" },
+      { term: "資訊軟體服務業", mapTo: "電腦程式設計業" }
+    ],
+    keywords: ["有機農業", "友善環境耕作", "智慧農業", "循環農業"],
+    note: "參考資料包含農作物栽培、內陸養殖及部分農業機械、資訊與通訊行業；須確認實際業務與有機、友善或智慧農業的關聯。"
+  },
+  {
+    name: "銀行業",
+    middle: "64",
+    exact: ["銀行業"],
+    aliases: [
+      { term: "商業銀行業", mapTo: "銀行業（6412）" },
+      { term: "工業銀行業", mapTo: "銀行業（6412）" }
+    ],
+    keywords: ["銀行服務"],
+    note: "參考細類為銀行業（6412）。"
+  },
+  {
+    name: "證券業",
+    middle: "66",
+    exact: ["證券商"],
+    aliases: [
+      { term: "證券業", mapTo: "證券商（6611）" }
+    ],
+    keywords: ["證券經紀", "證券承銷"],
+    note: "參考細類為證券商（6611）。"
+  },
+  {
+    name: "期貨業",
+    middle: "66",
+    exact: ["期貨商", "期貨輔助業", "基金管理業"],
+    aliases: [
+      { term: "期貨業", mapTo: "期貨商（6621）／期貨輔助業（6622）" },
+      { term: "期貨經理事業", mapTo: "期貨輔助業／基金管理業" }
+    ],
+    keywords: ["期貨交易"],
+    note: "參考細類包含期貨商（6621）、期貨輔助業（6622）及基金管理業（6640）。"
+  },
+  {
+    name: "投信投顧業",
+    middle: "66",
+    exact: ["基金管理業", "投資顧問業"],
+    aliases: [
+      { term: "證券投資信託業", mapTo: "基金管理業（6640）" },
+      { term: "證券投資顧問業", mapTo: "投資顧問業（6691）" }
+    ],
+    keywords: ["投信", "投顧", "投資顧問"],
+    note: "參考細類包含基金管理業（6640）及投資顧問業（6691）。"
+  },
+  {
+    name: "保險業",
+    middle: "65",
+    exact: ["人身保險業", "財產保險業"],
+    aliases: [
+      { term: "人壽保險業", mapTo: "人身保險業（6510）" },
+      { term: "產物保險業", mapTo: "財產保險業（6520）" }
+    ],
+    keywords: ["保險業務", "保險經紀"],
+    note: "參考細類為人身保險業（6510）及財產保險業（6520）。"
+  }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+  const input = $("sourceText");
+  const sample = "1. I301010 資訊軟體服務業\n2. I301020 資料處理服務業\n3. CC01080 電子零組件製造業\n4. CC01060 有線通信機械器材製造業\n5. ZZ99999 除許可業務外，得經營法令非禁止或限制之業務";
+
+  let currentResults = [];
+  let currentFilter = "all";
+  let typingTimer = null;
+
+  function updateMeta() {
+    const val = input.value;
+    const lines = val.split(/\r?\n/).filter(l => l.trim().length > 0).length;
+    $("charCount").textContent = val.length + " 字";
+    $("lineCount").textContent = lines ? `已輸入 ${lines} 行資料` : "尚未輸入內容";
+  }
+
+  function normalize(s) {
+    return String(s).toLowerCase().replace(/[ \s、，,。；;：:（）()「」『』【】\[\]．.]/g, "");
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
+  }
+
+  function compare(shouldScroll = false) {
+    try {
+      const raw = input.value.trim();
+      if (!raw) {
+        if (shouldScroll) input.focus();
+        $("resultsPanel").classList.remove("show");
+        return;
+      }
+
+      const text = normalize(raw);
+      const results = [];
+
+      industries.forEach(item => {
+        const exactHits = item.exact.filter(term => text.includes(normalize(term)));
+        const aliasHits = (item.aliases || []).filter(a => text.includes(normalize(a.term)));
+        const keywordHits = item.keywords.filter(term => text.includes(normalize(term)));
+
+        if (exactHits.length || aliasHits.length || keywordHits.length) {
+          let status = "review";
+          let rank = 3;
+          if (exactHits.length > 0) {
+            status = "confirmed";
+            rank = 1;
+          } else if (aliasHits.length > 0) {
+            status = "related";
+            rank = 2;
+          }
+
+          results.push({
+            ...item,
+            exactHits,
+            aliasHits,
+            keywordHits,
+            status,
+            rank
+          });
+        }
+      });
+
+      results.sort((a, b) => a.rank - b.rank);
+
+      currentResults = results;
+      currentFilter = "all";
+      updateFilterPills();
+      render();
+
+      if (shouldScroll) {
+        $("resultsPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } catch (err) {
+      alert("比對時發生錯誤：" + err.message);
+    }
+  }
+
+  function updateFilterPills() {
+    $("cntAll").textContent = currentResults.length;
+    $("cntConfirmed").textContent = currentResults.filter(r => r.status === "confirmed").length;
+    $("cntRelated").textContent = currentResults.filter(r => r.status === "related").length;
+    $("cntReview").textContent = currentResults.filter(r => r.status === "review").length;
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.filter === currentFilter);
+    });
+  }
+
+  function render() {
+    $("resultsPanel").classList.add("show");
+    $("resultCount").textContent = currentResults.length;
+    const list = $("resultList");
+
+    const filtered = currentFilter === "all"
+      ? currentResults
+      : currentResults.filter(r => r.status === currentFilter);
+
+    if (!currentResults.length) {
+      list.innerHTML = '<div class="empty"><strong>尚未比對出符合項目</strong>請確認貼上的內容是否包含完整營業項目名稱。<br>若公司營業項目較特殊，建議直接對照主計總處行業標準分類表。</div>';
+      return;
+    }
+
+    if (!filtered.length) {
+      list.innerHTML = '<div class="empty"><strong>此篩選分類下無項目</strong>請點擊上方「全部顯示」查看其他層級的比對結果。</div>';
+      return;
+    }
+
+    const tagLabel = {
+      confirmed: "文字完全命中",
+      related: "相關／部分對應（請確認）",
+      review: "關鍵詞待確認"
+    };
+
+    list.innerHTML = filtered.map(r => {
+      const chips = [
+        ...r.exactHits.map(x => `<span class="chip">✓ 完全命中：${escapeHtml(x)}</span>`),
+        ...r.aliasHits.map(a => `<span class="chip chip-related">≈ 偵測「${escapeHtml(a.term)}」→ 對應「${escapeHtml(a.mapTo)}」</span>`),
+        ...r.keywordHits.map(k => `<span class="chip chip-kw">? 關鍵詞：${escapeHtml(k)}</span>`)
+      ];
+
+      return `<article class="result-card tier-${r.status}">
+        <div class="result-top">
+          <h3>${escapeHtml(r.name)}</h3>
+          <span class="tag ${r.status}">${tagLabel[r.status]}</span>
+        </div>
+        <div class="middle">參考中類代碼：<b>${escapeHtml(r.middle)}</b></div>
+        <div class="evidence-title">比對依據與對應說明</div>
+        <div class="evidence">${chips.join("")}</div>
+        <p class="explain">${escapeHtml(r.note)}</p>
+      </article>`;
+    }).join("");
+  }
+
+  // 輸入或貼上時：即時更新字數，並在 250ms 後自動比對
+  input.addEventListener("input", () => {
+    updateMeta();
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => compare(false), 250);
+  });
+
+  // 貼上瞬間立即執行
+  input.addEventListener("paste", () => {
+    setTimeout(() => {
+      updateMeta();
+      compare(true);
+    }, 50);
+  });
+
+  $("compareBtn").addEventListener("click", () => compare(true));
+
+  $("exampleBtn").addEventListener("click", () => {
+    input.value = sample;
+    updateMeta();
+    compare(true);
+  });
+
+  $("clearBtn").addEventListener("click", () => {
+    input.value = "";
+    updateMeta();
+    $("resultsPanel").classList.remove("show");
+    currentResults = [];
+  });
+
+  document.querySelectorAll(".pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      updateFilterPills();
+      render();
+    });
+  });
+
+  function resultText() {
+    if (!currentResults.length) return "重點產業分類比對結果：未比對出符合項目";
+    const labelMap = { confirmed: "文字完全命中", related: "相關／部分對應", review: "關鍵詞待確認" };
+    return "重點產業分類比對結果（共 " + currentResults.length + " 項）\n" + currentResults.map(r => {
+      const lines = [];
+      r.exactHits.forEach(x => lines.push(`完全命中：${x}`));
+      r.aliasHits.forEach(a => lines.push(`部分對應：「${a.term}」→「${a.mapTo}」`));
+      r.keywordHits.forEach(k => lines.push(`關鍵詞：${k}`));
+      return `\n【${r.name}】（${labelMap[r.status]}）\n參考中類代碼：${r.middle}\n比對依據：${lines.join("；")}`;
+    }).join("\n");
+  }
+
+  $("copyBtn").addEventListener("click", async () => {
+    const t = resultText();
+    try {
+      await navigator.clipboard.writeText(t);
+      $("copyBtn").textContent = "已複製 ✓";
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = t;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      $("copyBtn").textContent = "已複製 ✓";
+    }
+    setTimeout(() => $("copyBtn").textContent = "複製比對結果", 1800);
+  });
+
+  $("printBtn").addEventListener("click", () => window.print());
+});
+</script>
+</body>
+</html>
