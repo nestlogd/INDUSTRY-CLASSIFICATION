@@ -127,7 +127,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .empty strong{display:block;color:var(--text);font-size:19px;margin-bottom:6px}
 
 .method{margin-top:20px;background:#f1f5f9;border:1.5px solid var(--line);border-radius:12px;padding:15px 18px;font-size:15px;color:var(--text-sub);line-height:1.75}
-footer{text-align:center;color:var(--muted);font-size:14px;font-weight:500;padding:24px 12px 36px}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:500;
+  padding:24px 12px 38px;
+  line-height:1.8;
+}
+.footer-sig{
+  display:inline-block;
+  margin-top:4px;
+  font-size:12px;
+  color:#94a3b8;
+  letter-spacing:1.2px;
+  font-weight:500;
+  transition:color .2s;
+}
+.footer-sig:hover{
+  color:#475569;
+}
 
 @media(max-width:860px){
   .layout{grid-template-columns:1fr}
@@ -167,7 +186,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:500;paddi
 </header>
 
 <main class="container">
-  <div class="notice">本工具採<strong>本機文字與關鍵字比對</strong>運作，不連接外部網站、不傳送貼上內容。依據國發會參考定義整理，直接顯示對應的重點產業、標準分類與<strong>中類代碼</strong>，僅供初步篩選參考。</div>
+  <div class="notice">本工具採<strong>本機文字與關鍵字比對</strong>運作，不連接外部網站、不傳送貼上內容。依據您提供的國發會參考定義整理，直接顯示對應的重點產業、標準分類與<strong>中類代碼</strong>，僅供初步篩選參考。</div>
 
   <div class="layout">
     <section class="panel">
@@ -229,7 +248,10 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:500;paddi
     </div>
   </section>
 </main>
-<footer>重點產業分類比對工具｜參考國發會人才供需調查推估報告行業標準分類</footer>
+<footer>
+  <div>重點產業分類比對工具｜非官方輔助工具・僅供初步篩選參考｜參考國發會人才供需調查推估報告行業標準分類</div>
+  <div class="footer-sig">by D</div>
+</footer>
 
 <script>
 const industries = [
