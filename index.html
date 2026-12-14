@@ -97,8 +97,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tag.related{color:var(--blue-tag);background:var(--blue-bg);border:1px solid var(--blue-bd)}
 .tag.review{color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-bd)}
 
-.middle{font-size:15px;color:#42576b;margin:10px 0}
+.middle{font-size:15px;color:#42576b;margin:10px 0;line-height:1.7}
 .middle b{color:var(--navy);font-size:16px}
+.matched-code-badge{
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 9px;
+  border-radius:6px;
+  background:#e6f0f8;
+  color:#143b59;
+  font-weight:700;
+  font-size:14px;
+}
+
 .evidence-title{font-size:13px;color:var(--muted);font-weight:700;margin:14px 0 7px;letter-spacing:.4px}
 .evidence{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:14px;padding:6px 11px;border-radius:7px;background:#f0f4f8;color:#2c4054;border:1px solid #dde6ef}
@@ -145,21 +156,21 @@ footer{text-align:center;color:#7c8c9e;font-size:13px;padding:24px 12px 36px}
       <div>
         <div class="eyebrow">INDUSTRY CLASSIFICATION</div>
         <h1>重點產業分類比對工具</h1>
-        <p class="subtitle">貼上商工登記所營事業資料，快速整理可能對應的重點產業與參考中類</p>
+        <p class="subtitle">貼上商工登記所營事業資料，快速比對關鍵字與對應中類代碼</p>
       </div>
     </div>
   </div>
 </header>
 
 <main class="container">
-  <div class="notice">本工具採<strong>本機文字與同義概念比對</strong>運作，不連接外部網站、不傳送貼上內容。因商工登記營業項目與主計總處行業標準分類用詞略有差異，系統會將<strong>部分對應或關鍵詞線索一併列出供您判斷</strong>，結果僅供初步篩選參考。</div>
+  <div class="notice">本工具採<strong>本機關鍵字與分類名稱比對</strong>運作，不連接外部網站、不傳送貼上內容。系統會直接標示<strong>命中的中類代碼</strong>，並將部分對應項目放於下方供人工判斷，結果僅供初步篩選參考。</div>
 
   <div class="layout">
     <section class="panel">
       <div class="panel-head"><h2>輸入所營事業資料</h2><span class="step">STEP 01</span></div>
       <div class="panel-body">
         <p class="helper">請從商工登記查詢頁面複製「所營事業資料」貼到下方，確認內容後<strong>點擊「開始比對」</strong>執行。</p>
-        <textarea id="sourceText" placeholder="例如：&#10;1. I301010 資訊軟體服務業&#10;2. I301020 資料處理服務業&#10;3. CC01080 電子零組件製造業"></textarea>
+        <textarea id="sourceText" placeholder="例如：&#10;1. I301020 資料處理服務業&#10;2. CC01080 電子零組件製造業&#10;3. CC01060 有線通信機械器材製造業"></textarea>
         <div class="text-meta">
           <span id="lineCount">尚未輸入內容</span>
           <span id="charCount">0 字</span>
@@ -180,8 +191,8 @@ footer{text-align:center;color:#7c8c9e;font-size:13px;padding:24px 12px 36px}
       <div class="panel-body">
         <div class="side-list">
           <div class="side-item"><div class="side-num">1</div><div><strong>複製並貼上所營事業</strong><span>在商工登記頁面選取所營事業內容貼入輸入框。</span></div></div>
-          <div class="side-item"><div class="side-num">2</div><div><strong>點擊「開始比對」</strong><span>支援「資料處理服務業」對應「資料處理、主機及網站代管服務業」等近似項目。</span></div></div>
-          <div class="side-item"><div class="side-num">3</div><div><strong>依符合程度排序</strong><span>「文字完全命中」排最前，「相關／部分對應」與「待確認」排後方供人工複核。</span></div></div>
+          <div class="side-item"><div class="side-num">2</div><div><strong>點擊「開始比對」</strong><span>比對標準分類名稱、明確對應項目與關鍵字。</span></div></div>
+          <div class="side-item"><div class="side-num">3</div><div><strong>直接查看中類代碼</strong><span>結果卡片會直接列出命中的中類代碼與參考中類範圍。</span></div></div>
           <div class="side-item"><div class="side-num">4</div><div><strong>一鍵複製或列印</strong><span>可直接複製純文字報告或列印成紙本／PDF留存。</span></div></div>
         </div>
       </div>
@@ -202,17 +213,17 @@ footer{text-align:center;color:#7c8c9e;font-size:13px;padding:24px 12px 36px}
       <div class="filter-bar" id="filterBar">
         <button type="button" class="pill active" data-filter="all" onclick="setFilter('all')">全部顯示 (<span id="cntAll">0</span>)</button>
         <button type="button" class="pill" data-filter="confirmed" onclick="setFilter('confirmed')">文字完全命中 (<span id="cntConfirmed">0</span>)</button>
-        <button type="button" class="pill" data-filter="related" onclick="setFilter('related')">相關／部分對應 (<span id="cntRelated">0</span>)</button>
-        <button type="button" class="pill" data-filter="review" onclick="setFilter('review')">關鍵詞待確認 (<span id="cntReview">0</span>)</button>
+        <button type="button" class="pill" data-filter="related" onclick="setFilter('related')">部分對應 (<span id="cntRelated">0</span>)</button>
+        <button type="button" class="pill" data-filter="review" onclick="setFilter('review')">關鍵字待確認 (<span id="cntReview">0</span>)</button>
       </div>
 
       <div class="result-list" id="resultList"></div>
 
       <div class="method">
-        <strong>層級判讀說明：</strong><br>
-        • <b>文字完全命中</b>：貼上內容與國發會參考之標準行業分類名稱完全一致。<br>
-        • <b>相關／部分對應</b>：貼上內容包含經濟部商工登記常見對應營業項目（例如「資料處理服務業」對應「資料處理、主機及網站代管服務業」），請依公司實際業務判斷是否符合。<br>
-        • <b>關鍵詞待確認</b>：僅出現概括性產業詞彙，建議進一步查核公司官網或主要產品。
+        <strong>層級與中類代碼說明：</strong><br>
+        • <b>文字完全命中</b>：貼上內容與參考清單之標準行業分類名稱一致。<br>
+        • <b>部分對應</b>：貼上內容為明確對應之營業項目（例如「資料處理服務業」對應「資料處理、主機及網站代管服務業」，中類 <b>63</b>），放於較下方供人工判斷。<br>
+        • <b>關鍵字待確認</b>：僅命中特定關鍵字，放於最下方，請核對公司實際業務是否符合。
       </div>
     </div>
   </section>
@@ -220,210 +231,282 @@ footer{text-align:center;color:#7c8c9e;font-size:13px;padding:24px 12px 36px}
 <footer>重點產業分類比對工具｜本機文字比對・非官方認定系統</footer>
 
 <script>
+/**
+ * 精準關鍵字與明確對應設定：
+ * - matchedCodes: 該筆命中時直接顯示的中類代碼（可為字串或陣列）
+ * - aliases: 僅保留明確對應的營業項目別稱 { term, mapTo, codes }
+ */
 const industries = [
   {
     name: "智慧機械",
     middle: "25、26、27、28、29、31、34、62、63",
+    defaultCodes: ["29", "28", "62"],
     exact: [],
     aliases: [
-      { term: "機械設備製造業", mapTo: "產業機械／機械零組件相關製造" },
-      { term: "其他機械製造業", mapTo: "產業機械／機械零組件相關製造" },
-      { term: "機械安裝業", mapTo: "機械設備安裝與系統整合" },
-      { term: "自動控制設備工程業", mapTo: "工業自動化與系統整合" },
-      { term: "機器人製造業", mapTo: "工業機器人製造" }
+      { term: "機械設備製造業", mapTo: "產業機械／機械零組件製造", codes: ["29"] },
+      { term: "其他機械製造業", mapTo: "產業機械／機械零組件製造", codes: ["29"] },
+      { term: "機械安裝業", mapTo: "機械設備安裝與系統整合", codes: ["34", "62"] },
+      { term: "自動控制設備工程業", mapTo: "工業自動化與系統整合", codes: ["28", "62"] },
+      { term: "機器人製造業", mapTo: "工業機器人製造", codes: ["29", "28"] }
     ],
-    keywords: ["工具機", "機械零組件", "產業機械", "工業機器人", "電子及半導體生產用機械設備", "半導體生產用機械", "工業自動化", "系統整合"],
-    note: "智慧機械屬跨領域產業，須確認公司實際產品或服務是否屬工具機、機械零組件、產業機械、工業機器人、半導體設備或工業自動化等次領域。"
+    keywords: [
+      { word: "工具機", codes: ["29"] },
+      { word: "機械零組件", codes: ["29", "25"] },
+      { word: "產業機械", codes: ["29"] },
+      { word: "工業機器人", codes: ["29", "28"] },
+      { word: "電子及半導體生產用機械設備", codes: ["29", "26"] },
+      { word: "半導體生產用機械", codes: ["29", "26"] },
+      { word: "工業自動化", codes: ["28", "62"] },
+      { word: "系統整合", codes: ["62", "63"] }
+    ],
+    note: "智慧機械屬跨領域產業，請依命中的中類代碼與公司實際產品或服務確認是否屬工具機、機械零組件、產業機械、機器人或自動化領域。"
   },
   {
     name: "航空",
     middle: "31",
+    defaultCodes: ["31"],
     exact: ["未分類其他運輸工具及其零件製造業"],
     aliases: [
-      { term: "航空器及其零件製造業", mapTo: "未分類其他運輸工具及其零件製造業（航空領域）" },
-      { term: "航空器修護業", mapTo: "航空器維修範圍" }
+      { term: "航空器及其零件製造業", mapTo: "未分類其他運輸工具及其零件製造業（航空）", codes: ["31"] },
+      { term: "航空器修護業", mapTo: "航空器維修範圍", codes: ["31"] }
     ],
-    keywords: ["航空器", "飛機零組件", "航空器零組件", "無人飛行載具", "無人機", "航空器維修", "飛機維修", "軌道車輛"],
-    note: "依參考定義，航空產業以航空器系統／零組件製造及維修為範圍；其他運輸工具相關文字仍須確認是否屬航空領域。"
+    keywords: [
+      { word: "航空器", codes: ["31"] },
+      { word: "飛機零組件", codes: ["31"] },
+      { word: "航空器零組件", codes: ["31"] },
+      { word: "無人飛行載具", codes: ["31"] },
+      { word: "無人機", codes: ["31"] },
+      { word: "航空器維修", codes: ["31"] },
+      { word: "飛機維修", codes: ["31"] },
+      { word: "軌道車輛", codes: ["31"] }
+    ],
+    note: "參考中類為 31；若命中無人機或軌道車輛等關鍵字，仍須確認是否屬航空產業範圍。"
   },
   {
     name: "IC設計",
     middle: "26",
+    defaultCodes: ["26"],
     exact: ["積體電路製造業"],
     aliases: [
-      { term: "電子零組件製造業", mapTo: "積體電路製造業（範圍較廣，需確認是否含IC設計）" },
-      { term: "半導體製造業", mapTo: "積體電路製造業（2611）" }
+      { term: "半導體製造業", mapTo: "積體電路製造業（2611）", codes: ["26"] }
     ],
-    keywords: ["IC設計", "積體電路設計", "晶圓設計", "晶片設計"],
-    note: "參考資料列示行業分類為積體電路製造業（2611）；若僅出現「電子零組件製造業」等廣泛文字，仍須確認公司是否實際從事IC設計。"
+    keywords: [
+      { word: "IC設計", codes: ["26"] },
+      { word: "積體電路設計", codes: ["26"] },
+      { word: "晶圓設計", codes: ["26"] },
+      { word: "晶片設計", codes: ["26"] }
+    ],
+    note: "參考中類為 26（積體電路製造業 2611）；須確認公司實際業務是否含 IC 設計。"
   },
   {
     name: "通訊（含5G）",
     middle: "27",
+    defaultCodes: ["27"],
     exact: ["電話及手機製造業", "其他通訊傳播設備製造業"],
     aliases: [
-      { term: "有線通信機械器材製造業", mapTo: "其他通訊傳播設備製造業" },
-      { term: "無線通信機械器材製造業", mapTo: "電話及手機／其他通訊傳播設備製造業" },
-      { term: "電信管制射頻器材製造業", mapTo: "其他通訊傳播設備製造業" }
+      { term: "有線通信機械器材製造業", mapTo: "其他通訊傳播設備製造業", codes: ["27"] },
+      { term: "無線通信機械器材製造業", mapTo: "電話及手機／其他通訊傳播設備製造業", codes: ["27"] },
+      { term: "電信管制射頻器材製造業", mapTo: "其他通訊傳播設備製造業", codes: ["27"] }
     ],
-    keywords: ["5G通訊", "第五代行動通訊", "通訊設備製造", "網通設備"],
-    note: "依電話、手機及其他通訊傳播設備製造相關文字比對；商工登記之有線／無線通信器材製造業已納入相關對應。"
+    keywords: [
+      { word: "5G通訊", codes: ["27"] },
+      { word: "第五代行動通訊", codes: ["27"] },
+      { word: "通訊設備製造", codes: ["27"] },
+      { word: "網通設備", codes: ["27"] }
+    ],
+    note: "參考中類為 27，依電話、手機及通訊傳播設備製造相關文字與關鍵字比對。"
   },
   {
     name: "太陽光電",
     middle: "26、28、71、35",
+    defaultCodes: ["26", "28", "71", "35"],
     exact: ["太陽能電池製造業", "其他電力設備及配備製造業", "工程服務及相關技術顧問業", "電力供應業"],
     aliases: [
-      { term: "發電、輸電、配電機械製造業", mapTo: "其他電力設備及配備製造業" },
-      { term: "能源技術服務業", mapTo: "工程服務及相關技術顧問業／電力供應業" },
-      { term: "再生能源自用發電設備業", mapTo: "電力供應業" }
+      { term: "再生能源自用發電設備業", mapTo: "電力供應業", codes: ["35"] }
     ],
-    keywords: ["太陽光電", "太陽能發電", "太陽能模組", "太陽能電池"],
-    note: "其中其他電力設備、工程服務及電力供應範圍較廣；若只命中概括名稱，仍須確認實際業務是否與太陽光電相關。"
+    keywords: [
+      { word: "太陽光電", codes: ["26", "28", "71", "35"] },
+      { word: "太陽能發電", codes: ["35"] },
+      { word: "太陽能模組", codes: ["26", "28"] },
+      { word: "太陽能電池", codes: ["26"] }
+    ],
+    note: "參考中類為 26、28、71、35；若命中較廣之工程服務或電力供應，請確認是否與太陽光電直接相關。"
   },
   {
     name: "紡織",
     middle: "11",
+    defaultCodes: ["11"],
     exact: ["棉毛紡紗業", "人造纖維紡紗業", "人造纖維加工絲業", "其他紡紗業", "棉毛梭織布業", "人造纖維梭織布業", "針織布業", "其他織布業", "不織布業", "染整業"],
     aliases: [
-      { term: "紡紗業", mapTo: "棉毛／人造纖維／其他紡紗業" },
-      { term: "織布業", mapTo: "棉毛／人造纖維／針織／其他織布業" },
-      { term: "印染整理業", mapTo: "染整業" },
-      { term: "紡織業", mapTo: "紡織相關製造細類" }
+      { term: "紡紗業", mapTo: "紡紗相關細類", codes: ["11"] },
+      { term: "織布業", mapTo: "梭織布／針織布／其他織布業", codes: ["11"] },
+      { term: "印染整理業", mapTo: "染整業", codes: ["11"] }
     ],
-    keywords: ["紡織品製造", "紡織加工", "機能性布料"],
-    note: "依參考資料列示之紡紗、織布、不織布及染整等細類比對。"
+    keywords: [
+      { word: "紡織品製造", codes: ["11"] },
+      { word: "紡織加工", codes: ["11"] },
+      { word: "機能性布料", codes: ["11"] }
+    ],
+    note: "參考中類為 11，涵蓋紡紗、織布、不織布及染整等細類。"
   },
   {
     name: "數位醫療",
     middle: "08、20、27、33、45、46、47、58、61、62、63、85、86、87、88、93",
+    defaultCodes: ["62", "63", "86"],
     exact: ["保健營養食品製造業", "西藥製造業", "醫用生物製品製造業", "中藥製造業", "醫用化學製品製造業", "輻射及電子醫學設備製造業", "其他醫療器材及用品製造業", "藥品及醫療用品批發業", "電腦及其週邊設備、軟體批發業", "其他食品、飲料及菸草製品零售業", "藥品及醫療用品零售業", "軟體出版業", "有線電視業", "無線電視業", "電腦程式設計業", "電腦諮詢及設備管理業", "入口網站經營業", "資料處理、主機及網站代管服務業", "運動及休閒教育業", "醫院", "診所", "醫學檢驗業", "未分類其他醫療保健業", "居住型長期照顧服務業", "其他居住型護理照顧服務業", "居住型身心障礙者照顧服務業", "居住型老人照顧服務業", "居家式長期照顧服務業", "社區式長期照顧服務業", "運動場館", "其他運動服務業"],
     aliases: [
-      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
-      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／資料處理、主機及網站代管服務業" },
-      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／軟體出版業" },
-      { term: "醫療器材製造業", mapTo: "輻射及電子醫學設備／其他醫療器材及用品製造業" },
-      { term: "醫療器材批發業", mapTo: "藥品及醫療用品批發業" },
-      { term: "醫療器材零售業", mapTo: "藥品及醫療用品零售業" },
-      { term: "西藥批發業", mapTo: "藥品及醫療用品批發業" },
-      { term: "西藥零售業", mapTo: "藥品及醫療用品零售業" },
-      { term: "電腦及事務性機器設備批發業", mapTo: "電腦及其週邊設備、軟體批發業" },
-      { term: "資訊軟體批發業", mapTo: "電腦及其週邊設備、軟體批發業" }
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）", codes: ["63"] }
     ],
-    keywords: ["數位醫療", "遠距醫療", "醫療資訊系統", "智慧醫療"],
-    note: "數位醫療參考精準健康所列31類，分類範圍廣；命中其中一項行業名稱僅代表符合參考清單文字，仍須確認該公司實際業務是否與醫療健康相關。"
+    keywords: [
+      { word: "數位醫療", codes: ["62", "63", "86"] },
+      { word: "遠距醫療", codes: ["62", "86"] },
+      { word: "醫療資訊系統", codes: ["62", "63"] },
+      { word: "智慧醫療", codes: ["62", "86"] }
+    ],
+    note: "數位醫療參考清單涵蓋多項中類；命中「資料處理服務業」時對應中類 63，請再確認公司實際業務是否涉及數位醫療。"
   },
   {
     name: "精準健康",
     middle: "08、20、27、33、45、46、47、58、61、62、63、85、86、87、88、93",
+    defaultCodes: ["20", "33", "86"],
     exact: ["保健營養食品製造業", "西藥製造業", "醫用生物製品製造業", "中藥製造業", "醫用化學製品製造業", "輻射及電子醫學設備製造業", "其他醫療器材及用品製造業", "藥品及醫療用品批發業", "電腦及其週邊設備、軟體批發業", "其他食品、飲料及菸草製品零售業", "藥品及醫療用品零售業", "軟體出版業", "有線電視業", "無線電視業", "電腦程式設計業", "電腦諮詢及設備管理業", "入口網站經營業", "資料處理、主機及網站代管服務業", "運動及休閒教育業", "醫院", "診所", "醫學檢驗業", "未分類其他醫療保健業", "居住型長期照顧服務業", "其他居住型護理照顧服務業", "居住型身心障礙者照顧服務業", "居住型老人照顧服務業", "居家式長期照顧服務業", "社區式長期照顧服務業", "運動場館", "其他運動服務業"],
     aliases: [
-      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
-      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／資料處理、主機及網站代管服務業" },
-      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／軟體出版業" },
-      { term: "醫療器材製造業", mapTo: "輻射及電子醫學設備／其他醫療器材及用品製造業" },
-      { term: "醫療器材批發業", mapTo: "藥品及醫療用品批發業" },
-      { term: "醫療器材零售業", mapTo: "藥品及醫療用品零售業" },
-      { term: "西藥批發業", mapTo: "藥品及醫療用品批發業" },
-      { term: "西藥零售業", mapTo: "藥品及醫療用品零售業" }
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）", codes: ["63"] }
     ],
-    keywords: ["精準健康", "精準醫療", "健康數據", "生技醫療"],
-    note: "精準健康依提供的參考資料列示31類；數位醫療與精準健康在本次提供的分類清單相同，因此可能同時命中。"
+    keywords: [
+      { word: "精準健康", codes: ["20", "86"] },
+      { word: "精準醫療", codes: ["20", "86"] },
+      { word: "健康數據", codes: ["63", "86"] },
+      { word: "生技醫療", codes: ["20", "33", "86"] }
+    ],
+    note: "精準健康參考清單涵蓋多項中類；命中「資料處理服務業」時對應中類 63，請再確認實際業務是否與精準健康相關。"
   },
   {
     name: "資安",
     middle: "62",
+    defaultCodes: ["62"],
     exact: ["電腦程式設計業", "電腦諮詢及設備管理業", "其他電腦相關服務業", "入口網站經營業", "資料處理、主機及網站代管服務業", "其他資訊服務業"],
     aliases: [
-      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
-      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／電腦諮詢及設備管理業" },
-      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／其他資訊服務業" },
-      { term: "第三方支付服務業", mapTo: "其他資訊服務業" }
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）", codes: ["62", "63"] }
     ],
-    keywords: ["資訊安全", "資安服務", "網路安全", "資安管理"],
-    note: "參考資料以資訊服務產業範圍作為依據。若只命中一般資訊服務業名稱，尚不能證明公司實際提供資安服務。"
+    keywords: [
+      { word: "資訊安全", codes: ["62"] },
+      { word: "資安服務", codes: ["62"] },
+      { word: "網路安全", codes: ["62"] },
+      { word: "資安管理", codes: ["62"] }
+    ],
+    note: "參考中類為 62；若僅符合一般資訊服務或資料處理，仍須確認公司是否實際從事資安相關業務。"
   },
   {
     name: "人工智慧",
     middle: "62、63",
+    defaultCodes: ["62", "63"],
     exact: ["電腦程式設計業", "電腦諮詢及設備管理業", "其他電腦相關服務業", "入口網站經營業", "資料處理、主機及網站代管服務業", "其他資訊服務業"],
     aliases: [
-      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）" },
-      { term: "資訊軟體服務業", mapTo: "電腦程式設計業／電腦諮詢及設備管理業" },
-      { term: "電子資訊供應服務業", mapTo: "入口網站經營業／其他資訊服務業" }
+      { term: "資料處理服務業", mapTo: "資料處理、主機及網站代管服務業（6312）", codes: ["63"] }
     ],
-    keywords: ["人工智慧", "AI技術", "機器學習", "深度學習", "大數據分析"],
-    note: "參考資料列示電腦程式設計、諮詢及資訊服務相關行業；若只命中一般資訊服務名稱，仍須確認是否涉及人工智慧業務。"
+    keywords: [
+      { word: "人工智慧", codes: ["62", "63"] },
+      { word: "AI技術", codes: ["62", "63"] },
+      { word: "機器學習", codes: ["62", "63"] },
+      { word: "深度學習", codes: ["62", "63"] },
+      { word: "大數據分析", codes: ["63"] }
+    ],
+    note: "參考中類為 62、63；命中「資料處理服務業」時對應中類 63，請進一步確認是否涉及人工智慧應用。"
   },
   {
     name: "循環農業",
     middle: "01、03、29、62、27",
+    defaultCodes: ["01", "03"],
     exact: ["稻作栽培業", "雜糧栽培業", "特用作物栽培業", "蔬菜栽培業", "果樹栽培業", "食用菇蕈栽培業", "花卉栽培業", "其他農作物栽培業", "內陸養殖業", "農用及林用機械設備製造業", "電腦程式設計業", "其他通訊傳播設備製造業"],
     aliases: [
-      { term: "農作物栽培業", mapTo: "稻作／雜糧／蔬菜／果樹等農作物栽培業" },
-      { term: "水產養殖業", mapTo: "內陸養殖業" },
-      { term: "資訊軟體服務業", mapTo: "電腦程式設計業" }
+      { term: "農作物栽培業", mapTo: "農作物栽培相關細類", codes: ["01"] },
+      { term: "水產養殖業", mapTo: "內陸養殖業", codes: ["03"] }
     ],
-    keywords: ["有機農業", "友善環境耕作", "智慧農業", "循環農業"],
-    note: "參考資料包含農作物栽培、內陸養殖及部分農業機械、資訊與通訊行業；須確認實際業務與有機、友善或智慧農業的關聯。"
+    keywords: [
+      { word: "有機農業", codes: ["01"] },
+      { word: "友善環境耕作", codes: ["01"] },
+      { word: "智慧農業", codes: ["01", "62"] },
+      { word: "循環農業", codes: ["01", "03"] }
+    ],
+    note: "參考中類為 01、03、29、62、27；須確認實際業務與有機、友善耕作、智慧農業或循環農業之關聯。"
   },
   {
     name: "銀行業",
     middle: "64",
+    defaultCodes: ["64"],
     exact: ["銀行業"],
     aliases: [
-      { term: "商業銀行業", mapTo: "銀行業（6412）" },
-      { term: "工業銀行業", mapTo: "銀行業（6412）" }
+      { term: "商業銀行業", mapTo: "銀行業（6412）", codes: ["64"] },
+      { term: "工業銀行業", mapTo: "銀行業（6412）", codes: ["64"] }
     ],
-    keywords: ["銀行服務"],
-    note: "參考細類為銀行業（6412）。"
+    keywords: [
+      { word: "銀行服務", codes: ["64"] }
+    ],
+    note: "參考中類為 64（銀行業 6412）。"
   },
   {
     name: "證券業",
     middle: "66",
+    defaultCodes: ["66"],
     exact: ["證券商"],
     aliases: [
-      { term: "證券業", mapTo: "證券商（6611）" }
+      { term: "證券業", mapTo: "證券商（6611）", codes: ["66"] }
     ],
-    keywords: ["證券經紀", "證券承銷"],
-    note: "參考細類為證券商（6611）。"
+    keywords: [
+      { word: "證券經紀", codes: ["66"] },
+      { word: "證券承銷", codes: ["66"] }
+    ],
+    note: "參考中類為 66（證券商 6611）。"
   },
   {
     name: "期貨業",
     middle: "66",
+    defaultCodes: ["66"],
     exact: ["期貨商", "期貨輔助業", "基金管理業"],
     aliases: [
-      { term: "期貨業", mapTo: "期貨商（6621）／期貨輔助業（6622）" },
-      { term: "期貨經理事業", mapTo: "期貨輔助業／基金管理業" }
+      { term: "期貨業", mapTo: "期貨商（6621）／期貨輔助業（6622）", codes: ["66"] },
+      { term: "期貨經理事業", mapTo: "期貨輔助業／基金管理業", codes: ["66"] }
     ],
-    keywords: ["期貨交易"],
-    note: "參考細類包含期貨商（6621）、期貨輔助業（6622）及基金管理業（6640）。"
+    keywords: [
+      { word: "期貨交易", codes: ["66"] }
+    ],
+    note: "參考中類為 66（期貨商 6621、期貨輔助業 6622、基金管理業 6640）。"
   },
   {
     name: "投信投顧業",
     middle: "66",
+    defaultCodes: ["66"],
     exact: ["基金管理業", "投資顧問業"],
     aliases: [
-      { term: "證券投資信託業", mapTo: "基金管理業（6640）" },
-      { term: "證券投資顧問業", mapTo: "投資顧問業（6691）" }
+      { term: "證券投資信託業", mapTo: "基金管理業（6640）", codes: ["66"] },
+      { term: "證券投資顧問業", mapTo: "投資顧問業（6691）", codes: ["66"] }
     ],
-    keywords: ["投信", "投顧", "投資顧問"],
-    note: "參考細類包含基金管理業（6640）及投資顧問業（6691）。"
+    keywords: [
+      { word: "投信", codes: ["66"] },
+      { word: "投顧", codes: ["66"] },
+      { word: "投資顧問", codes: ["66"] }
+    ],
+    note: "參考中類為 66（基金管理業 6640、投資顧問業 6691）。"
   },
   {
     name: "保險業",
     middle: "65",
+    defaultCodes: ["65"],
     exact: ["人身保險業", "財產保險業"],
     aliases: [
-      { term: "人壽保險業", mapTo: "人身保險業（6510）" },
-      { term: "產物保險業", mapTo: "財產保險業（6520）" }
+      { term: "人壽保險業", mapTo: "人身保險業（6510）", codes: ["65"] },
+      { term: "產物保險業", mapTo: "財產保險業（6520）", codes: ["65"] }
     ],
-    keywords: ["保險業務", "保險經紀"],
-    note: "參考細類為人身保險業（6510）及財產保險業（6520）。"
+    keywords: [
+      { word: "保險業務", codes: ["65"] },
+      { word: "保險經紀", codes: ["65"] }
+    ],
+    note: "參考中類為 65（人身保險業 6510、財產保險業 6520）。"
   }
 ];
 
-const SAMPLE_TEXT = "1. I301010 資訊軟體服務業\n2. I301020 資料處理服務業\n3. CC01080 電子零組件製造業\n4. CC01060 有線通信機械器材製造業\n5. ZZ99999 除許可業務外，得經營法令非禁止或限制之業務";
+const SAMPLE_TEXT = "1. I301020 資料處理服務業\n2. CC01080 電子零組件製造業\n3. CC01060 有線通信機械器材製造業\n4. ZZ99999 除許可業務外，得經營法令非禁止或限制之業務";
 
 let currentResults = [];
 let currentFilter = "all";
@@ -483,7 +566,7 @@ function renderResults() {
     : currentResults.filter(r => r.status === currentFilter);
 
   if (!currentResults.length) {
-    list.innerHTML = '<div class="empty"><strong>尚未比對出符合項目</strong>請確認貼上的內容是否包含營業項目名稱或相關關鍵詞。</div>';
+    list.innerHTML = '<div class="empty"><strong>尚未比對出符合項目</strong>請確認貼上的內容是否包含相關營業項目名稱或關鍵字。</div>';
     return;
   }
 
@@ -494,15 +577,16 @@ function renderResults() {
 
   const tagLabel = {
     confirmed: "文字完全命中",
-    related: "相關／部分對應（請確認）",
-    review: "關鍵詞待確認"
+    related: "部分對應（請確認）",
+    review: "關鍵字待確認"
   };
 
   list.innerHTML = filtered.map(r => {
+    const matchedCodeStr = r.matchedCodes.length ? r.matchedCodes.join("、") : r.middle;
     const chips = [
       ...r.exactHits.map(x => `<span class="chip">✓ 完全命中：${escapeHtml(x)}</span>`),
-      ...r.aliasHits.map(a => `<span class="chip chip-related">≈ 偵測「${escapeHtml(a.term)}」→ 對應「${escapeHtml(a.mapTo)}」</span>`),
-      ...r.keywordHits.map(k => `<span class="chip chip-kw">? 關鍵詞：${escapeHtml(k)}</span>`)
+      ...r.aliasHits.map(a => `<span class="chip chip-related">≈ 命中「${escapeHtml(a.term)}」→ 對應「${escapeHtml(a.mapTo)}」（中類 ${escapeHtml((a.codes || []).join("、"))}）</span>`),
+      ...r.keywordHits.map(k => `<span class="chip chip-kw">? 關鍵字：${escapeHtml(k.word)}（中類 ${escapeHtml((k.codes || []).join("、"))}）</span>`)
     ];
 
     return `<article class="result-card tier-${r.status}">
@@ -510,7 +594,10 @@ function renderResults() {
         <h3>${escapeHtml(r.name)}</h3>
         <span class="tag ${r.status}">${tagLabel[r.status]}</span>
       </div>
-      <div class="middle">參考中類代碼：<b>${escapeHtml(r.middle)}</b></div>
+      <div class="middle">
+        命中中類代碼：<span class="matched-code-badge">${escapeHtml(matchedCodeStr)}</span>
+        <br>參考中類全集：<b>${escapeHtml(r.middle)}</b>
+      </div>
       <div class="evidence-title">比對依據與對應說明</div>
       <div class="evidence">${chips.join("")}</div>
       <p class="explain">${escapeHtml(r.note)}</p>
@@ -536,7 +623,7 @@ function runCompare() {
     const item = industries[i];
     const exactHits = item.exact.filter(term => text.includes(normalize(term)));
     const aliasHits = (item.aliases || []).filter(a => text.includes(normalize(a.term)));
-    const keywordHits = item.keywords.filter(term => text.includes(normalize(term)));
+    const keywordHits = (item.keywords || []).filter(k => text.includes(normalize(k.word)));
 
     if (exactHits.length || aliasHits.length || keywordHits.length) {
       let status = "review";
@@ -549,9 +636,17 @@ function runCompare() {
         rank = 2;
       }
 
+      const codeSet = new Set();
+      if (exactHits.length > 0 && Array.isArray(item.defaultCodes)) {
+        item.defaultCodes.forEach(c => codeSet.add(c));
+      }
+      aliasHits.forEach(a => (a.codes || []).forEach(c => codeSet.add(c)));
+      keywordHits.forEach(k => (k.codes || []).forEach(c => codeSet.add(c)));
+
       results.push({
         name: item.name,
         middle: item.middle,
+        matchedCodes: Array.from(codeSet),
         note: item.note,
         exactHits: exactHits,
         aliasHits: aliasHits,
@@ -585,13 +680,14 @@ function clearAll() {
 
 function buildResultText() {
   if (!currentResults.length) return "重點產業分類比對結果：未比對出符合項目";
-  const labelMap = { confirmed: "文字完全命中", related: "相關／部分對應", review: "關鍵詞待確認" };
+  const labelMap = { confirmed: "文字完全命中", related: "部分對應", review: "關鍵字待確認" };
   return "重點產業分類比對結果（共 " + currentResults.length + " 項）\n" + currentResults.map(r => {
+    const matchedCodeStr = r.matchedCodes.length ? r.matchedCodes.join("、") : r.middle;
     const lines = [];
     r.exactHits.forEach(x => lines.push("完全命中：" + x));
-    r.aliasHits.forEach(a => lines.push("部分對應：「" + a.term + "」→「" + a.mapTo + "」"));
-    r.keywordHits.forEach(k => lines.push("關鍵詞：" + k));
-    return "\n【" + r.name + "】（" + labelMap[r.status] + "）\n參考中類代碼：" + r.middle + "\n比對依據：" + lines.join("；");
+    r.aliasHits.forEach(a => lines.push("部分對應：「" + a.term + "」→「" + a.mapTo + "」（中類 " + (a.codes || []).join("、") + "）"));
+    r.keywordHits.forEach(k => lines.push("關鍵字：" + k.word + "（中類 " + (k.codes || []).join("、") + "）"));
+    return "\n【" + r.name + "】（" + labelMap[r.status] + "）\n命中中類代碼：" + matchedCodeStr + "｜參考中類全集：" + r.middle + "\n比對依據：" + lines.join("；");
   }).join("\n");
 }
 
